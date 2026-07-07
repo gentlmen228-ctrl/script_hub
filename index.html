@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HACKER HUB</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', 'Consolas', monospace;
+        }
+        body {
+            background: #0a0a0a;
+            color: #b0b0b0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #1a1a1a;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header h1 {
+            color: #00cc66;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        header h1 span {
+            color: #444;
+        }
+        header .user-info {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        header .user-info .logout-btn {
+            background: none;
+            border: 1px solid #2a1a1a;
+            color: #aa5555;
+            padding: 4px 12px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.15s;
+            font-family: inherit;
+        }
+        header .user-info .logout-btn:hover {
+            background: #1a0a0a;
+            border-color: #aa5555;
+        }
+        header .user-info .telegram-link {
+            background: none;
+            border: 1px solid #1a3a2a;
+            color: #44aa77;
+            padding: 4px 14px;
+            border-radius: 0;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        header .user-info .telegram-link:hover {
+            background: #0a1a0a;
+            border-color: #44aa77;
+        }
+
+        /* ===== WARNING ===== */
+        .warning {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 10px 16px;
+            margin: 16px 0;
+            color: #666;
+            font-size: 13px;
+        }
+        .warning strong {
+            color: #aa5555;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .tabs button {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            transition: 0.15s;
+            font-family: inherit;
+            border-bottom: 2px solid transparent;
+        }
+        .tabs button:hover {
+            color: #b0b0b0;
+        }
+        .tabs button.active {
+            color: #00cc66;
+            border-bottom-color: #00cc66;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ===== GRIDS ===== */
+        .executor-grid,
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: #0e0e0e;
+            border: 1px solid #1a1a1a;
+            padding: 18px 20px;
+            transition: 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            border-color: #2a2a2a;
+        }
+        .card .name {
+            font-size: 18px;
+            font-weight: 400;
+            color: #00cc66;
+        }
+        .card .desc {
+            font-size: 13px;
+            color: #888;
+            margin: 6px 0 12px;
+            line-height: 1.5;
+        }
+        .card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .card .tags span {
+            background: #141414;
+            padding: 2px 10px;
+            font-size: 11px;
+            color: #666;
+            border: 1px solid #1a1a1a;
+        }
+        .card .tags span.green {
+            color: #44aa77;
+            border-color: #1a3a2a;
+        }
+        .card .tags span.red {
+            color: #aa5555;
+            border-color: #3a1a1a;
+        }
+        .card .tags span.hotkey {
+            color: #ccaa44;
+            border-color: #3a3a1a;
+        }
+        .card .code {
+            background: #0a0a0a;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #666;
+            word-break: break-all;
+            border: 1px solid #1a1a1a;
+            margin-top: auto;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+        }
+        .card .code:hover {
+            border-color: #00cc66;
+            color: #b0b0b0;
+        }
+        .card .copy-hint {
+            font-size: 11px;
+            color: #444;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .game-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+        }
+        .game-list span {
+            background: #0a0a0a;
+            padding: 2px 12px;
+            font-size: 11px;
+            color: #666;
+            border: 1px solid #1a1a1a;
+        }
+        .hotkey-section {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 8px 12px;
+            margin: 8px 0 12px;
+            font-size: 12px;
+            color: #888;
+        }
+        .hotkey-section code {
+            color: #00cc66;
+            background: #141414;
+            padding: 2px 6px;
+            font-family: inherit;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #1a1a1a;
+            color: #444;
+            font-size: 13px;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .footer a {
+            color: #44aa77;
+            text-decoration: none;
+            border-bottom: 1px solid #1a3a2a;
+        }
+        .footer a:hover {
+            border-bottom-color: #44aa77;
+        }
+
+        /* ===== OVERLAY (AUTH) ===== */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .overlay.hidden {
+            display: none;
+        }
+        .auth-box {
+            background: #0e0e0e;
+            border: 1px solid #1a1a1a;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 60px rgba(0, 200, 100, 0.02);
+        }
+        .auth-box h2 {
+            color: #00cc66;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .auth-box .sub {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+        .auth-box label {
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .auth-box input {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 10px 14px;
+            color: #b0b0b0;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 16px;
+            transition: 0.15s;
+            font-family: inherit;
+        }
+        .auth-box input:focus {
+            border-color: #00cc66;
+        }
+        .auth-box .btn {
+            width: 100%;
+            background: #141414;
+            border: 1px solid #1a1a1a;
+            padding: 10px;
+            color: #00cc66;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+            margin-top: 4px;
+        }
+        .auth-box .btn:hover {
+            background: #1a1a1a;
+            border-color: #00cc66;
+        }
+        .auth-box .switch {
+            color: #666;
+            font-size: 13px;
+            margin-top: 16px;
+            text-align: center;
+        }
+        .auth-box .switch a {
+            color: #00cc66;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .auth-box .switch a:hover {
+            text-decoration: underline;
+        }
+        .auth-box .error {
+            color: #aa5555;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .auth-box .error.show {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 20px;
+            }
+            .tabs button {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+            .executor-grid,
+            .scripts-grid {
+                grid-template-columns: 1fr;
+            }
+            .auth-box {
+                padding: 28px 20px;
+                margin: 16px;
+            }
+            header .user-info .telegram-link {
+                font-size: 12px;
+                padding: 3px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Auth Overlay -->
+        <div class="overlay" id="authOverlay">
+            <div class="auth-box" id="authBox">
+                <div id="loginForm">
+                    <h2>ACCESS</h2>
+                    <div class="sub">вход в систему</div>
+                    <div class="error" id="loginError">неверный логин или пароль</div>
+                    <label>логин</label>
+                    <input type="text" id="loginUsername" placeholder="логин" />
+                    <label>пароль</label>
+                    <input type="password" id="loginPassword" placeholder="пароль" />
+                    <button class="btn" id="loginBtn">войти</button>
+                    <div class="switch">нет аккаунта? <a id="showRegister">регистрация</a></div>
+                </div>
+                <div id="registerForm" style="display:none;">
+                    <h2>REGISTER</h2>
+                    <div class="sub">создать аккаунт</div>
+                    <div class="error" id="registerError">такой логин уже существует</div>
+                    <label>логин</label>
+                    <input type="text" id="regUsername" placeholder="логин" />
+                    <label>пароль</label>
+                    <input type="password" id="regPassword" placeholder="пароль" />
+                    <label>повторите пароль</label>
+                    <input type="password" id="regPassword2" placeholder="повторите пароль" />
+                    <button class="btn" id="registerBtn">зарегистрироваться</button>
+                    <div class="switch">уже есть аккаунт? <a id="showLogin">войти</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" style="display:none;">
+            <header>
+                <h1>HACKER<span>::HUB</span></h1>
+                <div class="user-info">
+                    <span id="currentUserDisplay">user</span>
+                    <a href="https://t.me/Ggavj" target="_blank" class="telegram-link">✉ tg</a>
+                    <button class="logout-btn" id="logoutBtn">выход</button>
+                </div>
+            </header>
+
+            <div class="warning">
+                <strong>⚠</strong> использование скриптов нарушает правила roblox. риск бана. только на новых аккаунтах.
+            </div>
+
+            <div class="tabs">
+                <button class="active" data-tab="executors">исполнители</button>
+                <button data-tab="scripts">скрипты</button>
+                <button data-tab="hubs">хабы</button>
+                <button data-tab="rivals">rivals</button>
+            </div>
+
+            <!-- Executors -->
+            <div class="tab-content active" id="tab-executors">
+                <p style="color:#666; margin-bottom:12px; font-size:14px;">исполнители для запуска скриптов в roblox.</p>
+                <div class="executor-grid">
+                    <div class="card">
+                        <div class="name">Valex</div>
+                        <div class="desc">keyless, 96% UNC, windows 10/11, встроенный хаб.</div>
+                        <div class="tags"><span class="green">keyless</span><span>windows</span></div>
+                        <div class="code" onclick="copyCode(this)">https://valexexecs.github.io/valex/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Ronix</div>
+                        <div class="desc">keyless, 500+ скриптов, лёгкий, автопач.</div>
+                        <div class="tags"><span class="green">keyless</span><span>windows</span></div>
+                        <div class="code" onclick="copyCode(this)">https://gmload.cc/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Fluxus</div>
+                        <div class="desc">10m+ пользователей, windows, android, ios.</div>
+                        <div class="tags"><span>windows</span><span>android</span><span>ios</span></div>
+                        <div class="code" onclick="copyCode(this)">https://amifluxus.itch.io/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">OpiumWare</div>
+                        <div class="desc">keyless, macos 10.15+, 96% UNC.</div>
+                        <div class="tags"><span class="green">keyless</span><span>macos</span></div>
+                        <div class="code" onclick="copyCode(this)">https://rscripts.net/opiumware/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">ByteBreaker</div>
+                        <div class="desc">keyless, windows, работает после патчей.</div>
+                        <div class="tags"><span class="green">keyless</span><span>windows</span></div>
+                        <div class="code" onclick="copyCode(this)">https://www.kingexploits.com/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Xeno</div>
+                        <div class="desc">keyless, windows, анти-бан, встроенная библиотека.</div>
+                        <div class="tags"><span class="green">keyless</span><span>windows</span></div>
+                        <div class="code" onclick="copyCode(this)">https://getxeno.org/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">KRNL</div>
+                        <div class="desc">keyless, windows + android, script hub.</div>
+                        <div class="tags"><span class="green">keyless</span><span>windows</span><span>android</span></div>
+                        <div class="code" onclick="copyCode(this)">https://krnl.dev/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts -->
+            <div class="tab-content" id="tab-scripts">
+                <p style="color:#666; margin-bottom:12px; font-size:14px;">все скрипты для популярных игр.</p>
+                <div class="scripts-grid">
+                    <!-- Grow a Garden -->
+                    <div class="card">
+                        <div class="name">Grow a Garden – Auto Dupe</div>
+                        <div class="desc">автоматизация фермы: дублирование семян, сезонный контент.</div>
+                        <div class="tags"><span class="green">keyless</span><span>auto dupe</span></div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/ko9ma7/Grow-A-Garden-Script1/main/script.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Grow A Garden Duper</div>
+                        <div class="desc">клонирование питомцев, фруктов, яиц.</div>
+                        <div class="tags"><span class="green">keyless</span><span>dupe</span></div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/gagduperokay/GrowAGardenDupe/main/duper.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Mozil Hub v4 (Grow)</div>
+                        <div class="desc">авто-полив, посадка, сбор урожая.</div>
+                        <div class="tags"><span class="green">keyless</span><span>auto farm</span></div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://robloxlong.live/mozilhubv4"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <!-- Остальные скрипты -->
+                    <div class="card">
+                        <div class="name">Blox Fruits</div>
+                        <div class="desc">авто-фарм, esp, телепорт.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/dimasarestuprasmanto/Blox-Fruits-Dragon-Update-Auto-Farm-Script-2026-Advanced/main/script.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Pet Simulator 99</div>
+                        <div class="desc">авто-фарм, авто-вылупление.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/Rohim616/Pet-Simulator-99-Auto-Farm-Trainer-2026/main/trainer.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">DOORS</div>
+                        <div class="desc">skip level, esp, fly.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/doorsrbx/doors/main/script.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Sailor Piece</div>
+                        <div class="desc">авто-фарм, esp, телепорт.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/raheemxghumman/SailorPiece-AutoFarm-ESP-Trainer-2026/main/trainer.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Fisch</div>
+                        <div class="desc">авто-рыбалка, радар, авто-продажа.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/nivednaveen123/Redz-Hub-2026-Keyless-Undetected/main/scripts/fisch.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Adopt Me</div>
+                        <div class="desc">авто-фарм баксов, телепорт.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/nivednaveen123/Redz-Hub-2026-Keyless-Undetected/main/scripts/adoptme.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Defend Your Base 67</div>
+                        <div class="desc">op free, авто-фарм, esp.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet('https://raw.githubusercontent.com/RetrodedLua/Update67/refs/heads/main/Update'))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Prison Life</div>
+                        <div class="desc">aimbot, kill all, god mode, fling.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/tbao143/thaibao/main/TbaohubPrisonLife"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">FNAF Co-op</div>
+                        <div class="desc">esp для аниматроников, auto-doors, fly.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://rawscripts.net/raw/Five-Nights-At-Freddy's-FNAF:-Co-op-Best-FNAF-Co-Op-Script-62542"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Fluxo PVP</div>
+                        <div class="desc">aim lock, esp, hitbox expander.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://rscripts.net/raw/fluxo-pvp-aimbot-and-esp-more-made-by-ai_1780692286030_eKXv6OCeKt.txt",true))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Blox Strike</div>
+                        <div class="desc">aimbot, silent aim, esp, skin changer.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://gist.githubusercontent.com/mariusz123334434/97c1b508795305f25e38fbe59c79f3d3/raw/41b03a4d7c353893a4578ab94180a64b0407351c/galaxy"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Strongman Simulator</div>
+                        <div class="desc">auto farm, infinite energy, auto rebirth.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/Fluxxx222/Strongman-Simulator/main/Strongman%20gui"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Guess My Logo</div>
+                        <div class="desc">teleport, speed.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Zona 51</div>
+                        <div class="desc">all guns, infinite ammo, speed.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/CasperFlyModz/discord.gg-rips/main/SurviveandKilltheKillersinArea51.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Berry Avenue</div>
+                        <div class="desc">auto farm, house spam, steal outfits.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMael7/NewIceHub/main/Brookhaven"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">SharkBite Classic</div>
+                        <div class="desc">auto farm, infinite teeth, kill all.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/LOOF-sys/Roblox-Shit/main/SharkBite.lua",true))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hubs -->
+            <div class="tab-content" id="tab-hubs">
+                <p style="color:#666; margin-bottom:12px; font-size:14px;">скрипт-хабы — сборники для многих игр.</p>
+                <div class="scripts-grid">
+                    <div class="card">
+                        <div class="name">Redz Hub</div>
+                        <div class="desc">10+ игр, keyless, pc + mobile.</div>
+                        <div class="code" onclick="copyCode(this)">https://github.com/nivednaveen123/Redz-Hub-2026-Keyless-Undetected/releases</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">DeltaScript.dev</div>
+                        <div class="desc">500+ скриптов для delta executor.</div>
+                        <div class="code" onclick="copyCode(this)">https://deltascript.dev/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Rblxscripts.net</div>
+                        <div class="desc">100+ игр, верифицированные скрипты.</div>
+                        <div class="code" onclick="copyCode(this)">https://rblxscripts.net/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Bloxecutor.com</div>
+                        <div class="desc">исполнители + скрипты для всех платформ.</div>
+                        <div class="code" onclick="copyCode(this)">https://bloxecutor.com/</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rivals -->
+            <div class="tab-content" id="tab-rivals">
+                <p style="color:#666; margin-bottom:12px; font-size:14px;">скрипты для <span style="color:#00cc66;">rivals</span> — keyless.</p>
+                <div class="scripts-grid">
+                    <div class="card">
+                        <div class="name">Ultimate PvP Helper</div>
+                        <div class="desc">silent aim, esp, ai prediction, no recoil, anti-aim, hotkeys f1-f12.</div>
+                        <div class="tags"><span class="green">keyless</span><span class="hotkey">f1-f12</span></div>
+                        <div class="code" onclick="copyCode(this)">https://github.com/kewayne/RIVALS-Ultimate-PvP-Helper-2026/releases</div>
+                        <div class="copy-hint">пароль: rivals2026</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Keyless Aimbot + ESP</div>
+                        <div class="desc">aimbot (hold/toggle), esp, auto shoot, infinite jump.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/GZSSF/Rivals/refs/heads/main/Rivalsgg"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Silent Aim + ESP</div>
+                        <div class="desc">silent aim, no clip, fly hack.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/KxGOATESQUE/SilentRivals/main/SilentRivals"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Rapid Fire + Spinbot</div>
+                        <div class="desc">rapid fire, spinbot, esp.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://raw.githubusercontent.com/laeraz/ventures/refs/heads/main/rivals.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                    <div class="card">
+                        <div class="name">Triggerbot + Skin Changer</div>
+                        <div class="desc">triggerbot, silent aim, skin changer.</div>
+                        <div class="code" onclick="copyCode(this)">loadstring(game:HttpGet("https://dev-8-bit.pantheonsite.io/scripts/?script=rivalsv3.lua"))()</div>
+                        <div class="copy-hint">кликни</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <span>hacker hub · 2026</span>
+                <span>контакт: <a href="https://t.me/Ggavj" target="_blank">@Ggavj</a></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  AUTH
+        // ============================================================
+        const usersKey = 'hacker_hub_users';
+        const currentUserKey = 'hacker_hub_current_user';
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(usersKey) || '{}');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(usersKey, JSON.stringify(users));
+        }
+
+        function getCurrentUser() {
+            return localStorage.getItem(currentUserKey) || null;
+        }
+
+        function setCurrentUser(username) {
+            if (username) {
+                localStorage.setItem(currentUserKey, username);
+            } else {
+                localStorage.removeItem(currentUserKey);
+            }
+        }
+
+        const overlay = document.getElementById('authOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const currentUserDisplay = document.getElementById('currentUserDisplay');
+
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginError = document.getElementById('loginError');
+        const registerError = document.getElementById('registerError');
+
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+
+        const regUsername = document.getElementById('regUsername');
+        const regPassword = document.getElementById('regPassword');
+        const regPassword2 = document.getElementById('regPassword2');
+        const registerBtn = document.getElementById('registerBtn');
+
+        document.getElementById('showRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            loginError.classList.remove('show');
+            registerError.classList.remove('show');
+        });
+
+        document.getElementById('showLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginError.classList.remove('show');
+            registerError.classList.remove('show');
+        });
+
+        registerBtn.addEventListener('click', () => {
+            const username = regUsername.value.trim();
+            const password = regPassword.value.trim();
+            const password2 = regPassword2.value.trim();
+
+            if (!username || !password || !password2) {
+                registerError.textContent = 'заполните все поля';
+                registerError.classList.add('show');
+                return;
+            }
+            if (password !== password2) {
+                registerError.textContent = 'пароли не совпадают';
+                registerError.classList.add('show');
+                return;
+            }
+            if (password.length < 4) {
+                registerError.textContent = 'пароль минимум 4 символа';
+                registerError.classList.add('show');
+                return;
+            }
+            const users = getUsers();
+            if (users[username]) {
+                registerError.textContent = 'такой логин уже существует';
+                registerError.classList.add('show');
+                return;
+            }
+            users[username] = password;
+            saveUsers(users);
+            registerError.classList.remove('show');
+            alert('аккаунт создан. войдите.');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            regUsername.value = '';
+            regPassword.value = '';
+            regPassword2.value = '';
+        });
+
+        loginBtn.addEventListener('click', () => {
+            const username = loginUsername.value.trim();
+            const password = loginPassword.value.trim();
+            if (!username || !password) {
+                loginError.textContent = 'заполните все поля';
+                loginError.classList.add('show');
+                return;
+            }
+            const users = getUsers();
+            if (users[username] && users[username] === password) {
+                loginError.classList.remove('show');
+                setCurrentUser(username);
+                showMainContent(username);
+            } else {
+                loginError.textContent = 'неверный логин или пароль';
+                loginError.classList.add('show');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            setCurrentUser(null);
+            showAuthScreen();
+        });
+
+        function initAuth() {
+            const user = getCurrentUser();
+            if (user && getUsers()[user]) {
+                showMainContent(user);
+            } else {
+                showAuthScreen();
+            }
+        }
+
+        function showMainContent(username) {
+            overlay.classList.add('hidden');
+            mainContent.style.display = 'block';
+            currentUserDisplay.textContent = username;
+            loginUsername.value = '';
+            loginPassword.value = '';
+            loginError.classList.remove('show');
+        }
+
+        function showAuthScreen() {
+            overlay.classList.remove('hidden');
+            mainContent.style.display = 'none';
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginError.classList.remove('show');
+            registerError.classList.remove('show');
+        }
+
+        loginPassword.addEventListener('keydown', (e) => { if (e.key === 'Enter') loginBtn.click(); });
+        regPassword2.addEventListener('keydown', (e) => { if (e.key === 'Enter') registerBtn.click(); });
+
+        // ============================================================
+        //  TABS
+        // ============================================================
+        document.querySelectorAll('.tabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const tab = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.getElementById('tab-' + tab).classList.add('active');
+            });
+        });
+
+        // ============================================================
+        //  COPY
+        // ============================================================
+        function copyCode(el) {
+            const text = el.textContent.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = el.textContent;
+                el.textContent = '✓ скопировано';
+                el.style.color = '#00cc66';
+                setTimeout(() => {
+                    el.textContent = orig;
+                    el.style.color = '';
+                }, 2000);
+            }).catch(() => {
+                const range = document.createRange();
+                range.selectNode(el);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                el.textContent = '✓ скопировано';
+                el.style.color = '#00cc66';
+                setTimeout(() => {
+                    el.textContent = text;
+                    el.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // ============================================================
+        //  START
+        // ============================================================
+        initAuth();
+    </script>
+</body>
+</html>
